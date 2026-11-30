@@ -1,0 +1,21 @@
+{
+  "HexMeshSizeAir": 0.2,
+  "HexMeshSizeWalls": 0.1,
+  "HexMeshSolidSize": 0.06,
+  "Inlet_Z_percent": 1.0,
+  "Inlet_Y_percent": 0.0,
+  "Outlet_Z_percent": 0.2,
+  "Outlet_Y_percent": 0.6,
+  "Room_surface": 32.0,
+  "Inlet_Speed": 1.5,
+  "Hl_W_per_Cab": 21800.0,
+  "Cabinet_H": 2.55,
+  "Cab_Em_Per": 0.85,
+  "Cab_X_percent": 0.5,
+  "Cab_Y_percent": 0.5,
+  "Repartition_heatload": 50.0,
+  "Tsupply": 16.0,
+  "Tadj": 20.0,
+  "Wall_f_integral": 1.0,
+  "Wall_f_add_on": 2.0
+}

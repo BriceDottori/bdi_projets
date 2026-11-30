@@ -1,0 +1,209 @@
+{
+  "design": "1024 production cases, no validation split; Latin hypercube with 15 factors",
+  "discrete_mapping": "N = 4 + floor(7 * (latent_stratum_index + 0.5) / case_count)",
+  "seeds": {
+    "campaign": 20261005
+  },
+  "factor_count": 15,
+  "factors": [
+    {
+      "name": "power_W",
+      "min": 10000.0,
+      "max": 100000.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "room_height_m",
+      "min": 4.0,
+      "max": 12.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "air_changes_per_hour",
+      "min": 1.0,
+      "max": 35.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "inlet_area_m2",
+      "min": 1.0,
+      "max": 2.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "eta_supply",
+      "min": 0.0,
+      "max": 1.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "eta_return",
+      "min": 0.0,
+      "max": 1.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "external_temperature_C",
+      "min": 10.0,
+      "max": 35.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "supply_temperature_C",
+      "min": 13.0,
+      "max": 28.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "cabinet_height_m",
+      "min": 1.0,
+      "max": 3.5,
+      "distribution": "uniform"
+    },
+    {
+      "name": "cabinet_count",
+      "min": 4,
+      "max": 10,
+      "distribution": "discrete_uniform"
+    },
+    {
+      "name": "emitter_emissivity",
+      "min": 0.05,
+      "max": 0.95,
+      "distribution": "uniform"
+    },
+    {
+      "name": "cabinet_emissivity",
+      "min": 0.05,
+      "max": 0.95,
+      "distribution": "uniform"
+    },
+    {
+      "name": "jet_angle_deg",
+      "min": -30.0,
+      "max": 30.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "power_concentration",
+      "min": 0.0,
+      "max": 1.0,
+      "distribution": "uniform"
+    },
+    {
+      "name": "eta_cabinet_elevation",
+      "min": 0.0,
+      "max": 1.0,
+      "distribution": "point_mass_at_ground_plus_uniform_elevation",
+      "ground_probability": 0.125
+    }
+  ],
+  "solver": {
+    "module": "code_saturne-neptune_cfd/9.0/aocc",
+    "version": "9.0.2-patch-1b5766a97",
+    "time_passing": 2,
+    "solid_numerical_properties": {
+      "2": {
+        "label": "Emitter",
+        "density": 2700.0,
+        "specific_heat": 800.0
+      },
+      "3": {
+        "label": "Enveloppe",
+        "density": 4000.0,
+        "specific_heat": 480.0
+      },
+      "4": {
+        "label": "Floor",
+        "density": 20.0,
+        "specific_heat": 10.0
+      },
+      "5": {
+        "label": "Walls",
+        "density": 20.0,
+        "specific_heat": 10.0
+      }
+    },
+    "reference_setup": "/scratch/users/f61280/setup.xml",
+    "thermal_time_step_factor": 1.0,
+    "initial_temperature_C": 25.0,
+    "reference_dt": 0.1,
+    "maximum_dt": 100.0,
+    "minimum_dt_factor": 0.1,
+    "time_step_maximal_variation": 0.1,
+    "local_thermal_time_step": false,
+    "velocity_pressure_algorithm": "simplec",
+    "maximum_iterations": 20000,
+    "courant_target": 1.0,
+    "fourier_target": 10.0,
+    "thermal_scheme": "upwind",
+    "thermal_solver_precision": 1e-06,
+    "checkpoint_period_iterations": 250,
+    "surface_emission_linearization": true
+  },
+  "geometry": {
+    "room_length_m": 10.0,
+    "room_width_m": 10.0,
+    "opening_height_m": 1.0,
+    "outlet_area_m2": 2.0,
+    "air_mesh_size_m": 0.1,
+    "wall_thickness_m": 0.3,
+    "wall_layers_m": [
+      0.003,
+      0.005,
+      0.008,
+      0.012,
+      0.018,
+      0.027,
+      0.04,
+      0.074,
+      0.04,
+      0.027,
+      0.018,
+      0.012,
+      0.008,
+      0.005,
+      0.003
+    ],
+    "cabinet_casing_thickness_m": 0.01,
+    "cabinet_minimum_bottom_air_gap_m": 0.2,
+    "cabinet_minimum_top_air_gap_m": 0.2,
+    "cabinet_elevation_mapping": "eta=0: floor; eta>0: z_base=0.2+eta*(room_height-cabinet_height-0.02-0.2-0.2); all cabinets translated together"
+  },
+  "envelope": {
+    "conductivity_W_m_K": 2.3,
+    "density_kg_m3": 2300.0,
+    "physical_cp_J_kg_K": 880.0,
+    "emissivity": 0.9,
+    "h_external_W_m2_K": {
+      "vertical": 9.6,
+      "ceiling": 11.1,
+      "floor": 5.6
+    }
+  },
+  "acceptance": {
+    "version": "campaign_rolling200_20k_20261005",
+    "global_defect_no_storage_fraction": 0.01,
+    "max_profile_drift_K_per_window": 0.3,
+    "max_profile_block_change_K": 0.3,
+    "energy_statistic": "absolute_signed_rolling_mean",
+    "profile_statistic": "difference_of_two_100_step_means_inside_200_step_window",
+    "window_iterations": 200,
+    "consecutive_windows": 1,
+    "profile_period_iterations": 10,
+    "stratification_output": "Smax_K"
+  },
+  "resources": {
+    "nodes_per_case": 2,
+    "ranks_per_node": 64,
+    "maximum_concurrent_cases": 20,
+    "slurm_segment_hours": 2,
+    "solver_segment_seconds": 6600,
+    "planning_regular_hours_per_case": 2,
+    "planning_difficult_hours_per_case": 8,
+    "cumulative_convergence_time_cap": null,
+    "policy": "checkpoint and restart up to 20000 cumulative iterations; accept stable means or set aside without automatic restart; technical failures diagnosed"
+  },
+  "case_count": 1024,
+  "source_bundle": "SOURCES/CS9"
+}
